@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Balloon Pop 2 Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion (a game's support page), kept readable
+   IDEA a sky full of balloons over a plain legal sheet
+   PICTURE sky band with drawn balloons, title on it
+   COLOUR sky blue band, white sheet, ink navy, balloon red/yellow/green accents
+   TYPE Luckiest Guy display + Fredoka text
+   LAYOUT sky band across the top, then one readable column with a side contact card on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1830);--ink:light-dark(#14203a,#e8eefc);--soft:light-dark(#4a5875,#a9b6d4);--sky1:#5ec8ff;--sky2:#2f7fe0;--card:light-dark(#eef6ff,#18264a);--rule:light-dark(#d5e3f5,#2a3a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Fredoka',system-ui,sans-serif;margin:0;overflow-x:clip}
+.sky{position:relative;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:3rem;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));background:linear-gradient(180deg,var(--sky1),var(--sky2));color:#fff;overflow:hidden;min-height:260px}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sky .t{position:relative;max-width:1100px;margin:0 auto}
+h1{font:400 clamp(38px,7vw,64px)/1.05 'Luckiest Guy',Impact,sans-serif;margin:0;letter-spacing:.01em;text-shadow:0 4px 0 #1a3a8a}
+.sky p{margin:.4em 0 0;font-size:19px;font-weight:600;color:#fff8d0;max-width:30em}
+.wrap{max-width:1100px;margin:0 auto;padding-block:40px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+@media(min-width:860px){.wrap{grid-template-columns:minmax(0,1fr) 300px}}
+main{max-width:68ch}
+h2{font:600 24px/1.2 'Fredoka',sans-serif;margin:1.6em 0 .4em}
+h2:first-child{margin-top:0}
+ul{padding-left:1.2em}
+li{margin:.3em 0}
+aside{align-self:start;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:22px}
+@media(min-width:860px){aside{position:sticky;top:20px}}
+aside h2{margin-top:0;font-size:20px}
+.mail{font-weight:600;overflow-wrap:anywhere}
+.small{color:var(--soft);font-size:15px}
+a{color:light-dark(#1a5fd0,#8cc0ff)}
+</style>
+</head><body>
+
+<header class="sky" id="sky">
+  <svg id="balloons" aria-hidden="true"></svg>
+  <div class="t">
+    <h1>Balloon Pop 2</h1>
+    <p>Support and privacy policy</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <h2 id="support">Support</h2>
+    <p>Need help with Balloon Pop 2? Send an email with your question and, if you can, your iPhone model and iOS version. We usually answer within a few days.</p>
+    <ul>
+      <li><b>No Ads purchase:</b> open the No Ads screen from the main menu and tap <b>Restore Purchases</b> to get it back on a new phone.</li>
+      <li><b>Lost progress:</b> your progress is saved on your phone. Deleting the app deletes the progress.</li>
+      <li><b>Sound:</b> check that the phone is not on silent and the volume is up.</li>
+    </ul>
+
+    <h2 id="privacy">Privacy policy</h2>
+    <p class="small">Last updated: December 5, 2026</p>
+    <p>Balloon Pop 2 is a game made by Humaid Alkaabi. This policy explains what data the game uses.</p>
+
+    <h2>What the game keeps</h2>
+    <p>The game has no accounts and no sign-in. Your progress (levels, stars, coins, posters, settings) is stored only on your phone. We do not run our own servers and we do not collect your name, email, contacts, photos or location.</p>
+
+    <h2>Ads (Google AdMob)</h2>
+    <p>The free version shows ads from Google AdMob. To show and measure ads, Google may collect device information such as an advertising or device identifier, IP address, app usage and crash information. Google uses this data under its own policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>, and <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from apps that use its services</a>. If your phone asks whether the app may track you and you say no, ads are not personalized with your advertising identifier.</p>
+
+    <h2>In-app purchase</h2>
+    <p>The No Ads purchase is handled fully by Apple. We never see your payment details.</p>
+
+    <h2>Game Center</h2>
+    <p>If you use Game Center, your scores and achievements are handled by Apple under Apple's privacy policy.</p>
+
+    <h2>Children</h2>
+    <p>The game is not made for children under 13 and we do not knowingly collect personal data from them.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be posted on this page with a new date.</p>
+  </main>
+
+  <aside>
+    <h2>Contact</h2>
+    <p>Email us at:</p>
+    <p class="mail" id="mail">humaidk4@gmail.com</p>
+    <p class="small">Developer: Humaid Alkaabi, United Arab Emirates</p>
+  </aside>
+</div>
+
+<script>
+{
+  const s = document.getElementById('balloons');
+  const C = ['#ff4d5e','#ffd23f','#3ad27a','#ff8a3d','#b05aff','#ff6fb5'];
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight;
+    let seed = 7; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    let out = '';
+    const n = Math.max(5, Math.round(W / 140));
+    for (let i = 0; i < n; i++) {
+      const x = W * 0.42 + (W * 0.58) * (i + r() * 0.6) / n, y = H * (0.25 + r() * 0.45), rad = 26 + r() * 22, c = C[i % C.length];
+      out += `<path d="M${x} ${y + rad * 1.2} q ${-8 + r() * 16} ${H * 0.25} ${-4 + r() * 8} ${H}" stroke="rgba(255,255,255,.7)" stroke-width="1.5" fill="none"/>`;
+      out += `<ellipse cx="${x}" cy="${y}" rx="${rad}" ry="${rad * 1.2}" fill="${c}"/>`;
+      out += `<ellipse cx="${x - rad * .35}" cy="${y - rad * .45}" rx="${rad * .22}" ry="${rad * .32}" fill="rgba(255,255,255,.45)"/>`;
+      out += `<path d="M${x - 5} ${y + rad * 1.25} l5 -7 l5 7z" fill="${c}"/>`;
+    }
+    s.innerHTML = out;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(s);
+}
+</script>
+</body></html>
